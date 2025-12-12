@@ -1,0 +1,145 @@
+{%- assign cal = data.ocs.data.calendar -%}
+
+<div class="epaper-cal">
+  
+  <div class="epaper-cal__header">
+    <span class="epaper-cal__title">KALENDER</span>
+    {%- if cal.halfEmptyContentMessage and cal.halfEmptyContentMessage != "" -%}
+      <span class="epaper-cal__hint">{{ cal.halfEmptyContentMessage }}</span>
+    {%- endif -%}
+  </div>
+
+  <div class="epaper-cal__body">
+    {%- if cal.items == blank or cal.items.size == 0 -%}
+      
+      <div class="epaper-cal__empty">
+        {%- if cal.emptyContentMessage and cal.emptyContentMessage != "" -%}
+          {{ cal.emptyContentMessage }}
+        {%- else -%}
+          Keine Termine
+        {%- endif -%}
+      </div>
+
+    {%- else -%}
+      
+      <div class="epaper-cal__list">
+        {%- for item in cal.items limit: 6 -%}
+          <div class="epaper-cal__item">
+            
+            <div class="epaper-cal__subject">{{ item.title }}</div>
+            
+            {%- if item.subtitle and item.subtitle != "" -%}
+              <div class="epaper-cal__meta">{{ item.subtitle }}</div>
+            {%- endif -%}
+            
+          </div>
+        {%- endfor -%}
+      </div>
+
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  /* * E-PAPER STYLE GUIDE (Text Only Version)
+   * High Contrast, keine Bilder, optimiert für Schwarz/Weiß
+   */
+
+  :root {
+    --ep-black: #000000;
+    --ep-white: #ffffff;
+    --ep-border: 2px solid var(--ep-black);
+  }
+
+  /* Widget Container */
+  .epaper-cal {
+    font-family: 'Inter', Helvetica, Arial, sans-serif; /* Klare, lesbare Schrift */
+    background-color: var(--ep-white);
+    color: var(--ep-black);
+    width: 100%;
+    box-sizing: border-box;
+    border: var(--ep-border);
+  }
+
+  /* Header */
+  .epaper-cal__header {
+    background-color: var(--ep-black);
+    color: var(--ep-white);
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: var(--ep-border);
+  }
+
+  .epaper-cal__title {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .epaper-cal__hint {
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.9;
+  }
+
+  /* Body Reset */
+  .epaper-cal__body {
+    padding: 0;
+  }
+
+  /* Leerer Zustand */
+  .epaper-cal__empty {
+    padding: 20px;
+    text-align: center;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* Liste */
+  .epaper-cal__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Einzelnes Item */
+  .epaper-cal__item {
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--ep-black);
+    background: var(--ep-white);
+    color: var(--ep-black);
+  }
+
+  .epaper-cal__item:last-child {
+    border-bottom: none;
+  }
+
+  /* -------------------
+     * Typografie (Title & Subtitle)
+     * ------------------- */
+     
+  /* Titel */
+  .epaper-cal__subject {
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+  }
+
+  /* Untertitel (Subtitle) */
+  .epaper-cal__meta {
+    font-size: 0.85rem; 
+    font-weight: 400;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
