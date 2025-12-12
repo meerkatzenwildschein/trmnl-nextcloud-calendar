@@ -4,6 +4,8 @@ A **trmnl-Receipt** configuration to display your upcoming events from a Nextclo
 
 This receipt utilizes Nextcloud's API to fetch dashboard widget data, specifically the calendar events.
 
+![Nextcloud Calendar Preview](preview.png)
+
 ## 🚀 Setup
 
 ### Prerequisites
